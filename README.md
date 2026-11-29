@@ -51,7 +51,7 @@ The section "Prior work" shows that reference [8] does not contain parts (a) and
 ## Registration
 
 - Palomar registered the Lean proof of the counterexample for n = 18 and s = 4 as [PALOMAR-2026-11-29-000089](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000089&version=1). The registered commit is `b68e1f5a584b6e52f03f7efeba5c9fd7bc05d953`.
-- The infinite family is submitted to the Palomar registry. It is not registered yet.
+- Palomar registered the Lean proof of the infinite family as [PALOMAR-2026-11-29-000132](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000132&version=1). The registered commit is `58b050d1a4d0db9ea1ec1ae8da8bf4163e63ca48`.
 
 ## The result
 
