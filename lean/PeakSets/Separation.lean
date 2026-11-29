@@ -203,7 +203,6 @@ theorem state_chain (S : Finset ℕ) (p : ℕ) (hU : (state S p).1 = List.replic
     have ih := state_chain S p hU m (fun k hk => h k (by omega))
     have hm := (h m (by omega)).2.2
     obtain ⟨a, b, c⟩ := h (m + 1) le_rfl
-    have e1 : p + 3 * (m + 1) + 1 = p + 3 * (m + 1) + 1 := rfl
     have hq : (state S (p + 3 * (m + 1))).1 = List.replicate (p + 3 * (m + 1) + 1) 0 := by
       have := state_fst_of_mem S (p + 3 * m + 2) hm
       exact this

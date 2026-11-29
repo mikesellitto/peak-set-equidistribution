@@ -322,3 +322,38 @@ Limits of the searches.
 - These citing works were not read: "Reflected Newton Transforms and Concavity of Peak-polynomial Coefficients" (SSRN, 2026), "Factoring peak polynomials" (2015), "Descent Polynomials, Peak Polynomials and an Involution on Permutations" (2019), and the journal versions of the papers above.
 - Google Scholar was not searched directly.
 - Of the 10 results of the last arXiv query, only five were searched in full text.
+
+## An infinite family
+
+The branch `family` proves that part (b) is false for infinitely many pairs (n, s).
+Let m ≥ 1, n = 3m + 15 and s = m + 3. The quotient is q = 3.
+
+- The set `badSet m` has the composition (4, 4, 3^m, 4, 4). This composition has the form of part (b) with m₁ = 2, m₂ = m and m₃ = 2.
+- The set `goodSet m` has the composition (4, 3^m, 4, 4, 4).
+- `peakCount_ratio`: 89559 · #P(badSet m; n) = 89180 · #P(goodSet m; n) for each m ≥ 1.
+- `peakCount_badSet_lt`: #P(badSet m; n) < #P(goodSet m; n) for each m ≥ 1.
+- `not_isMaximizer_badSet`: the set `badSet m` does not maximize.
+- `equidistributionB_family_false`: `¬ EquidistributionB (3 * m + 15) (m + 3)` for each m ≥ 1.
+- `equidistributionB_false_infinite`: for each N there is a pair (n, s) with n ≥ N for which part (b) is false.
+
+The case m = 1 is n = 18 and s = 4. Then `badSet 1 = {4, 8, 11, 15}` and `goodSet 1 = {4, 7, 11, 15}`. This is the case of the branch `main`.
+
+The theorems do not say that `goodSet m` maximizes. The theorems do not refute part (a).
+
+How the proof works.
+
+1. The separation lemma (`state_sep` in `lean/PeakSets/Separation.lean`). Let p and p + 3 be consecutive peaks. Then the state of the dynamic program at the index p + 3 is a multiple of a fixed state. The factor is the number of sequences of length p + 1 whose peaks agree with S. The proof is a calculation with the dynamic program `dpCount`. The proof does not construct a bijection. Lemma 5.1 of Kasraoui (arXiv:1210.5869) gives an equivalent statement for permutations.
+2. The theorem `state_chain` applies the separation lemma to m consecutive parts equal to 3. Each part gives a factor `tau L`, where 3 · `tau (L + 1)` = L (L + 1) (L + 2).
+3. The theorem `peakCount_reverse` says that a set and its reverse have the same number of permutations. The proof is the bijection π ↦ π ∘ rev on permutations.
+4. The steps after the last part equal to 3 give a factor that depends on m. Two more families of sets give this factor: the compositions (2, 3^j, 4, 4) and (3^j, 4). For each family, the separation lemma applies to the set and to the reverse of the set. The reverse has a last part equal to 2 or 3, and then the factor is known.
+5. The Lean kernel calculates four constants: 2, 24, 12544 and 37362688. These are the numbers of permutations for the compositions (2, 2), (4, 2), (4, 4, 2) and (4, 4, 4, 2).
+6. The theorem `prod_identity` compares the two products. The proof is an induction on m. The step uses the identity (3m + 18) · `tau (3m + 20)` = (3m + 21) · `tau (3m + 19)`.
+
+Files of the branch `family`.
+
+- `lean/ChallengeFamily.lean`: the statements. The script `lean/tools/gen_family.py` writes this file from the proof files.
+- `lean/PeakSets/Separation.lean` and `lean/PeakSets/Family.lean`: the proofs. `lean/PeakSetsFamily.lean` is the root module.
+- `lean/comparator-family.json`: the configuration for the comparator tool. The comparator tool did not run on this machine.
+- `lean/AuditFamily.lean` and `lean/AXIOMS-family.txt`: the axioms. Each theorem depends only on `propext`, `Classical.choice` and `Quot.sound`.
+
+The branch `family` does not change the files of the registered result.

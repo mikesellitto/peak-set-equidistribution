@@ -1,0 +1,23 @@
+{
+  "challenge_module": "ChallengeFamily",
+  "solution_module": "PeakSetsFamily",
+  "theorem_names": [
+    "PeakSets.kappa_badSet",
+    "PeakSets.kappa_goodSet",
+    "PeakSets.card_badSet",
+    "PeakSets.card_goodSet",
+    "PeakSets.badSet_one",
+    "PeakSets.goodSet_one",
+    "PeakSets.isConjecturedForm_badSet",
+    "PeakSets.peakCount_ratio",
+    "PeakSets.peakCount_badSet_lt",
+    "PeakSets.not_isMaximizer_badSet",
+    "PeakSets.equidistributionB_family_false",
+    "PeakSets.equidistributionB_false_infinite"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -15,3 +15,9 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "PeakSets"
+
+[[lean_lib]]
+name = "ChallengeFamily"
+
+[[lean_lib]]
+name = "PeakSetsFamily"

@@ -243,6 +243,187 @@ theorem peakCount_ratio (m : ℕ) (hm : 1 ≤ m) :
   generalize w4 (12 + 3 * (m + 1)) = W4 at *
   linear_combination (89559 * 12544 * A * PY) * h1 + h3 - (89180 * 37362688 * G * 2 * PX) * h2
 
+theorem peakCount_badSet_pos (m : ℕ) (hm : 1 ≤ m) : 0 < peakCount (badSet m) (3 * m + 15) := by
+  obtain ⟨m, rfl⟩ : ∃ k, m = k + 1 := ⟨m - 1, by omega⟩
+  rw [peakCount_eq_dpCount, show 3 * (m + 1) + 15 = 8 + 3 * (m + 1) + 7 by omega, dpCount_badSet]
+  have h1 := w44_eq m
+  have h2 := ptau_pos 8 (m + 3)
+  have h3 : 0 < w44 (8 + 3 * (m + 1)) := by
+    rcases Nat.eq_zero_or_pos (w44 (8 + 3 * (m + 1))) with h | h
+    · rw [h, mul_zero] at h1
+      omega
+    · exact h
+  exact Nat.mul_pos (Nat.mul_pos (by norm_num) (ptau_pos _ _)) h3
+
+/-- **The set with the composition `(4, 3^m, 4, 4, 4)` has more permutations than the set with
+the composition `(4, 4, 3^m, 4, 4)`.** Here `m ≥ 1` and `n = 3 * m + 15`. -/
+theorem peakCount_badSet_lt (m : ℕ) (hm : 1 ≤ m) :
+    peakCount (badSet m) (3 * m + 15) < peakCount (goodSet m) (3 * m + 15) := by
+  have h1 := peakCount_ratio m hm
+  have h2 := peakCount_badSet_pos m hm
+  omega
+
+/-! ## The compositions of the two sets -/
+
+/-- The partial sums `a + g₁`, `a + g₁ + g₂`, … of the list `g₁, g₂, …`. -/
+def sums (a : ℕ) : List ℕ → List ℕ
+  | [] => []
+  | g :: κ => (a + g) :: sums (a + g) κ
+
+theorem sums_append (a : ℕ) (l₁ l₂ : List ℕ) :
+    sums a (l₁ ++ l₂) = sums a l₁ ++ sums (a + l₁.sum) l₂ := by
+  induction l₁ generalizing a with
+  | nil => simp [sums]
+  | cons g l ih => simp [sums, ih, add_assoc]
+
+theorem length_sums (a : ℕ) (κ : List ℕ) : (sums a κ).length = κ.length := by
+  induction κ generalizing a with
+  | nil => simp [sums]
+  | cons g l ih => simp [sums, ih]
+
+theorem mem_sums_replicate (a m i : ℕ) :
+    i ∈ sums a (List.replicate m 3) ↔ a < i ∧ i ≤ a + 3 * m ∧ (i - a) % 3 = 0 := by
+  induction m generalizing a with
+  | zero =>
+    simp only [List.replicate_zero, sums, List.not_mem_nil, false_iff]
+    omega
+  | succ m ih =>
+    simp only [List.replicate_succ, sums, List.mem_cons, ih]
+    omega
+
+theorem sums_pairwise (κ : List ℕ) (hpos : ∀ g ∈ κ, 0 < g) (a : ℕ) :
+    (sums a κ).Pairwise (· < ·) ∧ ∀ x ∈ sums a κ, a < x := by
+  induction κ generalizing a with
+  | nil => simp [sums]
+  | cons g l ih =>
+    have hg := hpos g (by simp)
+    obtain ⟨h1, h2⟩ := ih (fun x hx => hpos x (by simp [hx])) (a + g)
+    constructor
+    · exact List.pairwise_cons.mpr ⟨h2, h1⟩
+    · intro x hx
+      rcases List.mem_cons.mp hx with rfl | hx
+      · omega
+      · have := h2 x hx
+        omega
+
+theorem zipWith_sums (a : ℕ) (κ : List ℕ) :
+    List.zipWith (fun a b => b - a) (a :: sums a κ) (sums a κ) = κ := by
+  induction κ generalizing a with
+  | nil => simp [sums]
+  | cons g l ih => simp [sums, ih]
+
+/-- Let `S` be the set of the partial sums of the list `κ` of positive numbers. Then `κ(S)` is the
+list `κ` with one more part `g`. -/
+theorem kappa_eq (S : Finset ℕ) (n : ℕ) (κ : List ℕ) (g : ℕ) (hpos : ∀ x ∈ κ, 0 < x)
+    (hS : S = (sums 0 κ).toFinset) (hn : n + 1 = κ.sum + g) : kappa S n = κ ++ [g] := by
+  have hp := (sums_pairwise κ hpos 0).1
+  have hsort : S.sort (· ≤ ·) = sums 0 κ := by
+    rw [hS]
+    exact (List.toFinset_sort (r := (· ≤ ·)) (hp.imp ne_of_lt)).mpr (hp.imp le_of_lt)
+  have happ : sums 0 κ ++ [n + 1] = sums 0 (κ ++ [g]) := by
+    rw [sums_append]
+    simp [sums, hn]
+  rw [kappa, bounds, hsort, happ, List.tail_cons, zipWith_sums]
+
+theorem card_eq (S : Finset ℕ) (κ : List ℕ) (hpos : ∀ x ∈ κ, 0 < x)
+    (hS : S = (sums 0 κ).toFinset) : S.card = κ.length := by
+  have hp := (sums_pairwise κ hpos 0).1
+  rw [hS, List.toFinset_card_of_nodup (hp.imp ne_of_lt), length_sums]
+
+theorem badSet_eq (m : ℕ) :
+    badSet m = (sums 0 ([4, 4] ++ List.replicate m 3 ++ [4])).toFinset := by
+  ext i
+  simp only [badSet, mem_filter, mem_range, List.mem_toFinset, sums_append, sums, List.mem_append,
+    List.mem_cons, List.not_mem_nil, or_false, mem_sums_replicate, List.sum_append,
+    List.sum_cons, List.sum_nil, List.sum_replicate, smul_eq_mul]
+  omega
+
+theorem goodSet_eq (m : ℕ) :
+    goodSet m = (sums 0 ([4] ++ List.replicate m 3 ++ [4, 4])).toFinset := by
+  ext i
+  simp only [goodSet, mem_filter, mem_range, List.mem_toFinset, sums_append, sums, List.mem_append,
+    List.mem_cons, List.not_mem_nil, or_false, mem_sums_replicate, List.sum_append,
+    List.sum_cons, List.sum_nil, List.sum_replicate, smul_eq_mul]
+  omega
+
+theorem pos_of_mem_parts (m : ℕ) (l₁ l₂ : List ℕ) (h₁ : ∀ x ∈ l₁, 0 < x) (h₂ : ∀ x ∈ l₂, 0 < x) :
+    ∀ x ∈ l₁ ++ List.replicate m 3 ++ l₂, 0 < x := by
+  intro x hx
+  simp only [List.mem_append, List.mem_replicate] at hx
+  rcases hx with (hx | hx) | hx
+  · exact h₁ x hx
+  · omega
+  · exact h₂ x hx
+
+/-- `κ(badSet m) = (4, 4, 3^m, 4, 4)` for `n = 3 * m + 15`. -/
+theorem kappa_badSet (m : ℕ) :
+    kappa (badSet m) (3 * m + 15) = [4, 4] ++ List.replicate m 3 ++ [4, 4] := by
+  have h := kappa_eq (badSet m) (3 * m + 15) ([4, 4] ++ List.replicate m 3 ++ [4]) 4
+    (pos_of_mem_parts m _ _ (by simp) (by simp)) (badSet_eq m) (by simp; omega)
+  rw [h]
+  simp
+
+/-- `κ(goodSet m) = (4, 3^m, 4, 4, 4)` for `n = 3 * m + 15`. -/
+theorem kappa_goodSet (m : ℕ) :
+    kappa (goodSet m) (3 * m + 15) = [4] ++ List.replicate m 3 ++ [4, 4, 4] := by
+  have h := kappa_eq (goodSet m) (3 * m + 15) ([4] ++ List.replicate m 3 ++ [4, 4]) 4
+    (pos_of_mem_parts m _ _ (by simp) (by simp)) (goodSet_eq m) (by simp; omega)
+  rw [h]
+  simp
+
+/-- The set `badSet m` has `m + 3` elements. -/
+theorem card_badSet (m : ℕ) : (badSet m).card = m + 3 := by
+  rw [card_eq (badSet m) _ (pos_of_mem_parts m _ _ (by simp) (by simp)) (badSet_eq m)]
+  simp
+
+/-- The set `goodSet m` has `m + 3` elements. -/
+theorem card_goodSet (m : ℕ) : (goodSet m).card = m + 3 := by
+  rw [card_eq (goodSet m) _ (pos_of_mem_parts m _ _ (by simp) (by simp)) (goodSet_eq m)]
+  simp
+
+/-- For `m = 1` the set `badSet m` is the set `{4, 8, 11, 15}` of the case `n = 18`. -/
+theorem badSet_one : badSet 1 = {4, 8, 11, 15} := by
+  decide
+
+/-- For `m = 1` the set `goodSet m` is the set `{4, 7, 11, 15}` of the case `n = 18`. -/
+theorem goodSet_one : goodSet 1 = {4, 7, 11, 15} := by
+  decide
+
+/-- The composition `(4, 4, 3^m, 4, 4)` has the form of part (b) with the quotient `3`. Here
+`m₁ = 2`, `m₂ = m` and `m₃ = 2`. -/
+theorem isConjecturedForm_badSet (m : ℕ) :
+    IsConjecturedForm 3 (kappa (badSet m) (3 * m + 15)) := by
+  rw [kappa_badSet]
+  exact ⟨2, m, 2, rfl, fun _ => ⟨by omega, by omega⟩⟩
+
+/-! ## Part (b) is false for each member of the family -/
+
+/-- The set `badSet m` does not maximize `#P(S; 3 * m + 15)` among the sets with `m + 3`
+elements. -/
+theorem not_isMaximizer_badSet (m : ℕ) (hm : 1 ≤ m) : ¬ IsMaximizer (badSet m) (3 * m + 15) := by
+  intro h
+  have h1 := h.2 (goodSet m) (fun i hi => by mem_tac) (by rw [card_goodSet, card_badSet])
+  have h2 := peakCount_badSet_lt m hm
+  omega
+
+/-- **Part (b) of the Equidistribution Conjecture is false for `n = 3 * m + 15` and `s = m + 3`,
+for each `m ≥ 1`.** The case `m = 1` is `n = 18` and `s = 4`. -/
+theorem equidistributionB_family_false (m : ℕ) (hm : 1 ≤ m) :
+    ¬ EquidistributionB (3 * m + 15) (m + 3) := by
+  intro h
+  have hq : (3 * m + 15 + 1) / (m + 3 + 1) = 3 :=
+    Nat.div_eq_of_lt_le (by omega) (by omega)
+  have h1 := (h (badSet m) (fun i hi => by mem_tac) (card_badSet m)).mpr
+    (by rw [hq]; exact isConjecturedForm_badSet m)
+  exact not_isMaximizer_badSet m hm h1.1
+
+/-- Part (b) of the Equidistribution Conjecture is false for infinitely many pairs `(n, s)`. For
+each number `N` there is a pair with `n ≥ N`. -/
+theorem equidistributionB_false_infinite (N : ℕ) :
+    ∃ n s : ℕ, N ≤ n ∧ 0 < s ∧ ¬ EquidistributionB n s :=
+  ⟨3 * (N + 1) + 15, N + 1 + 3, by omega, by omega,
+    equidistributionB_family_false (N + 1) (by omega)⟩
+
 end PeakSets
 
 end
