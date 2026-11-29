@@ -10,6 +10,8 @@ A part of the composition `κ(S)` that is equal to 3 separates the dynamic progr
 of a fixed state `base (p + 3)`. The factor is the number of sequences of length `p + 1` whose
 peaks agree with `S`. See `state_sep`. Lemma 5.1 of A. Kasraoui, "The most frequent peak set in a
 random permutation" (arXiv:1210.5869) gives an equivalent statement for permutations.
+Proposition 5.5 of that paper gives a product formula for a block of parts equal to 3. The
+proofs in this file do not use that formula.
 
 The theorem `state_chain` applies the separation lemma to `m + 1` consecutive parts equal to 3.
 The theorem `peakCount_reverse` says that the reverse of a composition has the same number of

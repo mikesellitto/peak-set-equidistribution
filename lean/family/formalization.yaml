@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Part (b) of the Equidistribution Conjecture for peak sets is false for infinitely many pairs (n, s)"
+  description: >-
+    An index i is a peak of a permutation a_1 ... a_n if a_(i-1) < a_i > a_(i+1). P(S; n) is
+    the set of the permutations of length n whose set of peaks is S. Billey, Burdzy and Sagan
+    (J. Integer Sequences 16 (2013), Article 13.6.1, Conjecture 19; arXiv:1209.0693,
+    Conjecture 6.1) conjectured for fixed n and s: (b) the sets with s elements that maximize
+    #P(S; n) are precisely the sets whose composition is ((q+1)^m1, q^m2, (q+1)^m3) with as
+    many of m1 and m3 positive as possible. An earlier entry (PALOMAR-2026-11-29-000089)
+    proves that part (b) is false for n = 18 and s = 4. This formalization proves in Lean 4
+    that part (b) is false for n = 3m + 15 and s = m + 3, for each m >= 1. The set with the
+    composition (4, 4, 3^m, 4, 4) has the form of part (b). The set with the composition
+    (4, 3^m, 4, 4, 4) has more permutations. The exact relation is
+    89559 #P(4, 4, 3^m, 4, 4) = 89180 #P(4, 3^m, 4, 4, 4) for each m >= 1. Thus part (b) is
+    false for infinitely many pairs (n, s). The case m = 1 is the case of the earlier entry.
+    The proof uses a separation lemma for a dynamic program: after two consecutive peaks at
+    the distance 3, the state of the dynamic program is a multiple of a fixed state. The
+    separation property of a part equal to 3 is in a paper of Kasraoui (arXiv:1210.5869,
+    Lemma 5.1), and Proposition 5.5 of that paper gives a product formula from which the
+    relation above follows in one step. That paper does not compare these compositions and
+    does not say that part (b) is false. The new parts here are the statement that part (b)
+    is false for infinitely many pairs and the Lean proof. The formalization does not prove that the second set
+    maximizes. It does not refute part (a). It proves only this one family. One program,
+    which Lean does not check, calculated all pairs with n <= 120: there part (b) is false
+    exactly if q >= 3 and the remainder is at least 4. A second program agrees for n <= 30. The proof does not use native_decide.
+  authors: ["Mike Sellitto"]
+  responsible_maintainers: ["Mike Sellitto"]
+  license: "MIT"
+sources:
+  - title: "Part (b) of the Equidistribution Conjecture for peak sets is false for infinitely many pairs (n, s)"
+    id: "https://github.com/mikesellitto/peak-set-equidistribution"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      This repository is the first presentation of this family, as far as we know. On 29
+      November 2026 we read the titles of the works that cite the two papers below on
+      Semantic Scholar and OpenAlex, searched arXiv, searched GitHub code and pull requests
+      of two large projects of machine proofs, and read the Palomar registry. We found no
+      earlier statement that part (b) is false for a fixed number of peaks.
+  - title: "Permutations with given peak set"
+    authors: ["Sara Billey", "Krzysztof Burdzy", "Bruce E. Sagan"]
+    id: "arXiv:1209.0693"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The source of the definitions and of the conjecture. Journal version: J. Integer
+      Sequences 16 (2013), Article 13.6.1, Conjecture 19. Preprint v1: Conjecture 6.1. The
+      paper says that the conjecture was verified by computer for n <= 13. The journal version
+      has a note added in proof. The note says that Kasraoui proved parts (a) and (b). The
+      paper of Kasraoui does not contain parts (a) and (b). See the next source.
+  - title: "The most frequent peak set in a random permutation"
+    authors: ["Anisse Kasraoui"]
+    id: "arXiv:1210.5869"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      It determines the sets S that maximize #P(S; n) over all subsets of [n]. This is the
+      last sentence of the conjecture, where s varies. It does not contain a statement for a
+      fixed number s of elements. We read the arXiv version only.
+related_formalizations:
+  - id: "PALOMAR-2026-11-29-000089"
+    relationship: "builds-on"
+    note: >-
+      The earlier entry from the same repository. It proves the case n = 18, s = 4 and the
+      correctness of the dynamic program for all n. This entry uses the same definitions.
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "05A15"]
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+  - declaration: "PeakSets.kappa_badSet"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator-family.json"
+  - declaration: "PeakSets.kappa_goodSet"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator-family.json"
+  - declaration: "PeakSets.card_badSet"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator-family.json"
+  - declaration: "PeakSets.card_goodSet"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator-family.json"
+  - declaration: "PeakSets.badSet_one"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator-family.json"
+  - declaration: "PeakSets.goodSet_one"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator-family.json"
+  - declaration: "PeakSets.isConjecturedForm_badSet"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator-family.json"
+  - declaration: "PeakSets.peakCount_ratio"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator-family.json"
+  - declaration: "PeakSets.peakCount_badSet_lt"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator-family.json"
+  - declaration: "PeakSets.not_isMaximizer_badSet"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator-family.json"
+  - declaration: "PeakSets.equidistributionB_family_false"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator-family.json"
+  - declaration: "PeakSets.equidistributionB_false_infinite"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator-family.json"
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-fable-5-2"]
+      framework: "claude-code"
+      tool_setup: >-
+        AI agents (Claude, model claude-fable-5-2, in Claude Code) found the family with exact
+        calculations, wrote the proof of the separation lemma, the Lean proofs and the text.
+        The human author gave the goal and the requirements and made the decisions on
+        publication.
+  notes: >-
+    The human author did not check the mathematics or the Lean proofs line by line. The
+    evidence for the result is the Lean kernel check and the checks in the README.
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate AI reviewer agent compared the statements with the conjecture, wrote its own
+    program from the definition of a peak set (the relation holds for m = 1 to 12), built the
+    project from a clean copy, and compared the result with Proposition 5.5 of Kasraoui. No
+    person with expert knowledge reviewed the work. The authors of the paper did not confirm
+    the result.

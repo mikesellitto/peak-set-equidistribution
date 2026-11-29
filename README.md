@@ -3,7 +3,7 @@
 This repository gives a counterexample to part (b) of the Equidistribution Conjecture of
 S. Billey, K. Burdzy and B. E. Sagan, for n = 18 and s = 4. Lean 4 checks the proof.
 
-Part (a) of the conjecture is not refuted. No infinite family of counterexamples is proved.
+Part (a) of the conjecture is not refuted. The branch `family` proves one infinite family of counterexamples. See the section "An infinite family".
 
 ## The conjecture
 
@@ -271,10 +271,10 @@ For n ≤ 8 the program also compares the two methods with a count of all permut
 - Lean does not check the data in the section "Computed data that Lean does not check".
 - Lean does not prove part (a) for n = 18 and s = 4. Only `verify.py` tested part (a).
 - Lean does not prove that {4, 7, 11, 15} and {4, 8, 12, 15} are the only maximizing sets. Lean proves that they maximize.
-- No infinite family of counterexamples is proved. The table shows a pattern. The pattern is not proved.
+- Only one infinite family of counterexamples is proved (the branch `family`). The table shows a larger pattern. The larger pattern is not proved.
 - The Lean definitions are a translation of the text of the paper. A person must read them to accept the translation.
 - The comparator tool did not run on this machine. `lean/comparator.json` is not tested.
-- The workflow `.github/workflows/palomar-preflight.yml` did not run. The repository has no remote.
+- The comparator tool did not run on our computer. It runs in the workflow `.github/workflows/palomar-preflight.yml` on GitHub.
 - `lean/formalization.yaml` was not tested against its schema.
 - The authors of the paper and the author of reference [8] did not confirm the counterexample. Nobody contacted them.
 - No person checked the Lean proofs line by line. AI agents wrote them. See `lean/formalization.yaml`.
@@ -339,6 +339,19 @@ Let m ≥ 1, n = 3m + 15 and s = m + 3. The quotient is q = 3.
 The case m = 1 is n = 18 and s = 4. Then `badSet 1 = {4, 8, 11, 15}` and `goodSet 1 = {4, 7, 11, 15}`. This is the case of the branch `main`.
 
 The theorems do not say that `goodSet m` maximizes. The theorems do not refute part (a).
+
+Limits of the family.
+
+- Lean proves only this family. In this family the quotient is q = 3 and the remainder is r = 4, where n + 1 = q (s + 1) + r.
+- A proof on paper says that part (b) is false for each pair with q = 3 and r ≥ 4. Lean does not check this proof.
+- One program calculated all pairs (n, s) with n ≤ 120. In these calculations part (b) is false exactly if q ≥ 3 and r ≥ 4. A second program agrees for n ≤ 30. Lean does not check these calculations. No proof exists for q ≥ 4.
+
+Prior work for the family.
+
+- A. Kasraoui, "The most frequent peak set in a random permutation" (arXiv:1210.5869), has the separation property of a part equal to 3 (Lemma 5.1). Proposition 5.5 of that paper gives a product formula for the number of permutations of a composition with a block of parts equal to 3 in the middle. The relation 89559 · #P(badSet m; n) = 89180 · #P(goodSet m; n) follows from that formula in one step.
+- That paper does not compare these two compositions. It does not say that part (b) is false for a fixed number of peaks.
+- The new parts here are the statement that part (b) is false for infinitely many pairs (n, s), and the Lean proof. The Lean proof does not use the formula of Kasraoui. It proves the separation lemma for the dynamic program.
+- On 2026-11-29 we read the titles of the 61 works that cite the paper of Billey, Burdzy and Sagan and of the 13 works that cite the paper of Kasraoui on Semantic Scholar. No title is about a fixed number of peaks. We searched GitHub code for both arXiv numbers. We found nothing relevant.
 
 How the proof works.
 
