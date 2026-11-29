@@ -1,0 +1,160 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Part (b) of the Equidistribution Conjecture for peak sets is false for n = 18 and s = 4"
+  description: >-
+    An index i is a peak of a permutation a_1 ... a_n if a_(i-1) < a_i > a_(i+1). P(S; n) is
+    the set of the permutations of length n whose set of peaks is S. Billey, Burdzy and Sagan
+    (J. Integer Sequences 16 (2013), Article 13.6.1, Conjecture 19; arXiv:1209.0693,
+    Conjecture 6.1) conjectured for fixed n and s: (a) each set S with s elements that
+    maximizes #P(S; n) has a Turan composition, and (b) the maximizing compositions are
+    precisely the compositions ((q+1)^m1, q^m2, (q+1)^m3) with as many of m1 and m3 positive
+    as possible. This formalization proves in Lean 4 that part (b) is false for n = 18 and
+    s = 4. The composition (4, 4, 3, 4, 4) has the form of part (b). Its set {4, 8, 11, 15}
+    has #P = 7650451128320. The set {4, 7, 11, 15} has #P = 7682964258816, and this number is
+    the maximum over all sets with 4 elements. Only part (b) is refuted, and only with the
+    reading of the word "precisely" as an equality of sets. Part (a) is not refuted. The
+    statement "each maximizing composition has the form" is not refuted. The last sentence of
+    the conjecture, where s varies, is not refuted. No infinite family of counterexamples is
+    proved. The Lean proof shows that a recurrence on the rank of the last entry counts the
+    permutations with a given peak set for all n. Then the Lean kernel calculates the numbers.
+    The proof does not use native_decide.
+  authors: ["Mike Sellitto"]
+  responsible_maintainers: ["Mike Sellitto"]
+  license: "MIT"
+sources:
+  - title: "Part (b) of the Equidistribution Conjecture for peak sets is false for n = 18 and s = 4"
+    id: "https://github.com/mikesellitto/peak-set-equidistribution"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      As far as we know, the counterexample is new. Searches on 2026-11-29 found no earlier
+      statement that part (b) is false for a fixed s. The searches were: GitHub code search
+      for "1209.0693", for "peak set" with "Turan composition", for "Equidistribution
+      Conjecture" with "peak", and for the title of the paper. GitHub search of pull requests,
+      repositories and issues for "peak set equidistribution" and "Billey Burdzy Sagan". Pull
+      requests of lefttosolve2/open-math-agents for "1209.0693", "peak set" and the names of
+      the authors. Two local file lists of open-math-agents and of a second proof project.
+      The full Palomar registry (1594 entries). GitLab project search. arXiv API search with
+      five queries. Web search and OEIS search for the two numbers. The lists of citing works
+      of Semantic Scholar (61 entries) and OpenAlex (30 entries), with a full text search of
+      the citing papers on peak sets. The README gives the details and the limits.
+  - title: "Permutations with given peak set"
+    authors: ["Sara Billey", "Krzysztof Burdzy", "Bruce E. Sagan"]
+    id: "arXiv:1209.0693"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The source of the definitions and of the conjecture. Journal version: J. Integer
+      Sequences 16 (2013), Article 13.6.1, Conjecture 19. Preprint v1: Conjecture 6.1. The
+      paper says that the conjecture was verified by computer for n <= 13. The journal version
+      has a note added in proof. The note says that Kasraoui proved parts (a) and (b). The
+      paper of Kasraoui does not contain parts (a) and (b). See the next source.
+  - title: "The most frequent peak set in a random permutation"
+    authors: ["Anisse Kasraoui"]
+    id: "arXiv:1210.5869"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      It determines the sets S that maximize #P(S; n) over all subsets of [n]. This is the
+      last sentence of the conjecture, where s varies. It does not contain a statement for a
+      fixed number s of elements. We read the arXiv version only.
+related_formalizations: []
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A05", "05A15", "05A10"]
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+  - declaration: "PeakSets.mem_peakSet"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.peakSet_paperExample"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.peakCount_two_four"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.peakCount_three_five"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.peakCount_empty_six"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.peakCount_4_7_11_15"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.peakCount_4_8_12_15"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.peakCount_4_8_11_15"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.peakCount_le_of_card_eq_four"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.kappa_4_8_11_15"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.kappa_4_7_11_15"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.isConjecturedForm_4_4_3_4_4"
+    sorry_count: 0
+    axioms: ["propext", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.isMaximizer_4_7_11_15"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.not_isMaximizer_4_8_11_15"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.equidistributionB_18_4_false"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+  - declaration: "PeakSets.equidistributionConjectureB_false"
+    sorry_count: 0
+    axioms: ["propext", "Classical.choice", "Quot.sound"]
+    comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-fable-5-2"]
+      framework: "claude-code"
+      tool_setup: >-
+        AI agents (Claude, model claude-fable-5-2, in Claude Code) found the counterexample
+        with a search program, wrote the Lean definitions, the Lean proofs, the program
+        verify.py and the text. The human author gave the goal and the requirements and made
+        the decisions on publication.
+  notes: >-
+    The human author did not check the mathematics or the Lean proofs line by line. No human
+    checked the proof line by line. The evidence for the result is the Lean kernel check and
+    the checks in the README. The translation of the conjecture into Lean was made by an AI
+    agent. A person must read the definitions in Challenge.lean to accept the translation.
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate AI reviewer agent compared the Lean definitions with the text of the paper,
+    wrote its own program for the three numbers and for the maximum, and compared the theorem
+    statements of Challenge.lean with the proof files. It found no error in the mathematics or
+    in the Lean statements. It asked for two additions to the text, and the text now has them.
+    No person with expert knowledge reviewed the work. The authors of the paper did not
+    confirm the counterexample.

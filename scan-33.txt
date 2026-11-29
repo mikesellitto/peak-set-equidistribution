@@ -1,0 +1,67 @@
+n <= 8: brute force, the recursion of the paper and the recurrence agree for all S
+examples of the paper: P(1453276) = {3, 6}, #P(2; 4) = 8, Theorem 6 for n <= 15
+#P([4, 7, 11, 15]; 18) = 7682964258816, kappa = (4, 3, 4, 4, 4)
+#P([4, 8, 12, 15]; 18) = 7682964258816, kappa = (4, 4, 4, 3, 4)
+#P([4, 8, 11, 15]; 18) = 7650451128320, kappa = (4, 4, 3, 4, 4)
+maximum over the 3060 subsets of [18] with 4 elements: 7682964258816
+maximizing sets: [(4, 7, 11, 15), (4, 8, 12, 15)]
+compositions of the form of part (b): [(4, 3, 4, 4, 4), (4, 4, 3, 4, 4), (4, 4, 4, 3, 4)]
+part (a) holds for n = 18, s = 4. Part (b) fails: (4, 4, 3, 4, 4) does not maximize.
+scan: n = 1 done
+scan: n = 2 done
+scan: n = 3 done
+scan: n = 4 done
+scan: n = 5 done
+scan: n = 6 done
+scan: n = 7 done
+scan: n = 8 done
+scan: n = 9 done
+scan: n = 10 done
+scan: n = 11 done
+scan: n = 12 done
+scan: n = 13 done
+scan: n = 14 done
+scan: n = 15 done
+scan: n = 16 done
+scan: n = 17 done
+n = 18, s = 4: part (a) holds, part (b) FAILS, maximizers [(4, 3, 4, 4, 4), (4, 4, 4, 3, 4)], of the form but not maximizers [(4, 4, 3, 4, 4)]
+scan: n = 18 done
+scan: n = 19 done
+scan: n = 20 done
+n = 21, s = 5: part (a) holds, part (b) FAILS, maximizers [(4, 3, 3, 4, 4, 4), (4, 4, 4, 3, 3, 4)], of the form but not maximizers [(4, 4, 3, 3, 4, 4)]
+scan: n = 21 done
+n = 22, s = 5: part (a) holds, part (b) FAILS, maximizers [(4, 3, 4, 4, 4, 4), (4, 4, 4, 4, 3, 4)], of the form but not maximizers [(4, 4, 3, 4, 4, 4), (4, 4, 4, 3, 4, 4)]
+scan: n = 22 done
+n = 23, s = 4: part (a) holds, part (b) FAILS, maximizers [(5, 4, 5, 5, 5), (5, 5, 5, 4, 5)], of the form but not maximizers [(5, 5, 4, 5, 5)]
+scan: n = 23 done
+n = 24, s = 6: part (a) holds, part (b) FAILS, maximizers [(4, 3, 3, 3, 4, 4, 4), (4, 4, 4, 3, 3, 3, 4)], of the form but not maximizers [(4, 4, 3, 3, 3, 4, 4)]
+scan: n = 24 done
+n = 25, s = 6: part (a) holds, part (b) FAILS, maximizers [(4, 3, 3, 4, 4, 4, 4), (4, 4, 4, 4, 3, 3, 4)], of the form but not maximizers [(4, 4, 3, 3, 4, 4, 4), (4, 4, 4, 3, 3, 4, 4)]
+scan: n = 25 done
+n = 26, s = 6: part (a) holds, part (b) FAILS, maximizers [(4, 3, 4, 4, 4, 4, 4), (4, 4, 4, 4, 4, 3, 4)], of the form but not maximizers [(4, 4, 3, 4, 4, 4, 4), (4, 4, 4, 3, 4, 4, 4), (4, 4, 4, 4, 3, 4, 4)]
+scan: n = 26 done
+n = 27, s = 5: part (a) holds, part (b) FAILS, maximizers [(5, 4, 4, 5, 5, 5), (5, 5, 5, 4, 4, 5)], of the form but not maximizers [(5, 5, 4, 4, 5, 5)]
+n = 27, s = 7: part (a) holds, part (b) FAILS, maximizers [(4, 3, 3, 3, 3, 4, 4, 4), (4, 4, 4, 3, 3, 3, 3, 4)], of the form but not maximizers [(4, 4, 3, 3, 3, 3, 4, 4)]
+scan: n = 27 done
+n = 28, s = 4: part (a) holds, part (b) FAILS, maximizers [(6, 5, 6, 6, 6), (6, 6, 6, 5, 6)], of the form but not maximizers [(6, 6, 5, 6, 6)]
+n = 28, s = 5: part (a) holds, part (b) FAILS, maximizers [(5, 4, 5, 5, 5, 5), (5, 5, 5, 5, 4, 5)], of the form but not maximizers [(5, 5, 4, 5, 5, 5), (5, 5, 5, 4, 5, 5)]
+n = 28, s = 7: part (a) holds, part (b) FAILS, maximizers [(4, 3, 3, 3, 4, 4, 4, 4), (4, 4, 4, 4, 3, 3, 3, 4)], of the form but not maximizers [(4, 4, 3, 3, 3, 4, 4, 4), (4, 4, 4, 3, 3, 3, 4, 4)]
+scan: n = 28 done
+n = 29, s = 7: part (a) holds, part (b) FAILS, maximizers [(4, 3, 3, 4, 4, 4, 4, 4), (4, 4, 4, 4, 4, 3, 3, 4)], of the form but not maximizers [(4, 4, 3, 3, 4, 4, 4, 4), (4, 4, 4, 3, 3, 4, 4, 4), (4, 4, 4, 4, 3, 3, 4, 4)]
+scan: n = 29 done
+n = 30, s = 7: part (a) holds, part (b) FAILS, maximizers [(4, 3, 4, 4, 4, 4, 4, 4), (4, 4, 4, 4, 4, 4, 3, 4)], of the form but not maximizers [(4, 4, 3, 4, 4, 4, 4, 4), (4, 4, 4, 3, 4, 4, 4, 4), (4, 4, 4, 4, 3, 4, 4, 4), (4, 4, 4, 4, 4, 3, 4, 4)]
+n = 30, s = 8: part (a) holds, part (b) FAILS, maximizers [(4, 3, 3, 3, 3, 3, 4, 4, 4), (4, 4, 4, 3, 3, 3, 3, 3, 4)], of the form but not maximizers [(4, 4, 3, 3, 3, 3, 3, 4, 4)]
+scan: n = 30 done
+n = 31, s = 6: part (a) holds, part (b) FAILS, maximizers [(5, 4, 4, 4, 5, 5, 5), (5, 5, 5, 4, 4, 4, 5)], of the form but not maximizers [(5, 5, 4, 4, 4, 5, 5)]
+n = 31, s = 8: part (a) holds, part (b) FAILS, maximizers [(4, 3, 3, 3, 3, 4, 4, 4, 4), (4, 4, 4, 4, 3, 3, 3, 3, 4)], of the form but not maximizers [(4, 4, 3, 3, 3, 3, 4, 4, 4), (4, 4, 4, 3, 3, 3, 3, 4, 4)]
+scan: n = 31 done
+n = 32, s = 6: part (a) holds, part (b) FAILS, maximizers [(5, 4, 4, 5, 5, 5, 5), (5, 5, 5, 5, 4, 4, 5)], of the form but not maximizers [(5, 5, 4, 4, 5, 5, 5), (5, 5, 5, 4, 4, 5, 5)]
+n = 32, s = 8: part (a) holds, part (b) FAILS, maximizers [(4, 3, 3, 3, 4, 4, 4, 4, 4), (4, 4, 4, 4, 4, 3, 3, 3, 4)], of the form but not maximizers [(4, 4, 3, 3, 3, 4, 4, 4, 4), (4, 4, 4, 3, 3, 3, 4, 4, 4), (4, 4, 4, 4, 3, 3, 3, 4, 4)]
+scan: n = 32 done
+n = 33, s = 4: part (a) holds, part (b) FAILS, maximizers [(7, 6, 7, 7, 7), (7, 7, 7, 6, 7)], of the form but not maximizers [(7, 7, 6, 7, 7)]
+n = 33, s = 5: part (a) holds, part (b) FAILS, maximizers [(6, 5, 5, 6, 6, 6), (6, 6, 6, 5, 5, 6)], of the form but not maximizers [(6, 6, 5, 5, 6, 6)]
+n = 33, s = 6: part (a) holds, part (b) FAILS, maximizers [(5, 4, 5, 5, 5, 5, 5), (5, 5, 5, 5, 5, 4, 5)], of the form but not maximizers [(5, 5, 4, 5, 5, 5, 5), (5, 5, 5, 4, 5, 5, 5), (5, 5, 5, 5, 4, 5, 5)]
+n = 33, s = 8: part (a) holds, part (b) FAILS, maximizers [(4, 3, 3, 4, 4, 4, 4, 4, 4), (4, 4, 4, 4, 4, 4, 3, 3, 4)], of the form but not maximizers [(4, 4, 3, 3, 4, 4, 4, 4, 4), (4, 4, 4, 3, 3, 4, 4, 4, 4), (4, 4, 4, 4, 3, 3, 4, 4, 4), (4, 4, 4, 4, 4, 3, 3, 4, 4)]
+n = 33, s = 9: part (a) holds, part (b) FAILS, maximizers [(4, 3, 3, 3, 3, 3, 3, 4, 4, 4), (4, 4, 4, 3, 3, 3, 3, 3, 3, 4)], of the form but not maximizers [(4, 4, 3, 3, 3, 3, 3, 3, 4, 4)]
+scan: n = 33 done
+OK

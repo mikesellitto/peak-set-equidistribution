@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "PeakSets",
+  "theorem_names": [
+    "PeakSets.mem_peakSet",
+    "PeakSets.peakSet_paperExample",
+    "PeakSets.peakCount_two_four",
+    "PeakSets.peakCount_three_five",
+    "PeakSets.peakCount_empty_six",
+    "PeakSets.peakCount_4_7_11_15",
+    "PeakSets.peakCount_4_8_12_15",
+    "PeakSets.peakCount_4_8_11_15",
+    "PeakSets.peakCount_le_of_card_eq_four",
+    "PeakSets.kappa_4_8_11_15",
+    "PeakSets.kappa_4_7_11_15",
+    "PeakSets.isConjecturedForm_4_4_3_4_4",
+    "PeakSets.isMaximizer_4_7_11_15",
+    "PeakSets.not_isMaximizer_4_8_11_15",
+    "PeakSets.equidistributionB_18_4_false",
+    "PeakSets.equidistributionConjectureB_false"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
