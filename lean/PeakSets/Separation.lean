@@ -94,7 +94,7 @@ theorem dpCount_succ (S : Finset ℕ) (n : ℕ) (h : ∀ i ∈ S, i < n + 1) :
     dpCount S (n + 1) = total (state S n) := by
   rw [dpCount]
   simp only [total]
-  exact ite_cond_eq_true _ _ (eq_true h)
+  exact ite_eq_left_of_eq_true _ _ (eq_true h)
 
 /-! ## Two steps without a peak -/
 
