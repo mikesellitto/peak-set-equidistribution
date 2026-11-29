@@ -10,6 +10,8 @@ Part (a) of the conjecture is not refuted. The branch `family` proves one infini
 Source: S. Billey, K. Burdzy, B. E. Sagan, "Permutations with given peak set",
 Journal of Integer Sequences 16 (2013), Article 13.6.1, Conjecture 19.
 The preprint is arXiv:1209.0693v1. There the same statement is Conjecture 6.1.
+arXiv:1209.0693 has one version (v1, 4 September 2012). The note added in proof is only in the journal version. The journal received the paper on 3 December 2012 and the revised version on 22 May 2013.
+The first sentence and the last sentence of the conjecture have small changes of wording between v1 and the journal version. Parts (a) and (b) are the same.
 
 The paper gives these definitions.
 
@@ -45,6 +47,11 @@ The journal version ends with this note.
 
 Reference [8] is A. Kasraoui, "The most frequent peak set in a random permutation" (arXiv:1210.5869).
 The section "Prior work" shows that reference [8] does not contain parts (a) and (b).
+
+## Registration
+
+- Palomar registered the Lean proof of the counterexample for n = 18 and s = 4 as [PALOMAR-2026-11-29-000089](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-29-000089&version=1). The registered commit is `b68e1f5a584b6e52f03f7efeba5c9fd7bc05d953`.
+- The infinite family is submitted to the Palomar registry. It is not registered yet.
 
 ## The result
 
@@ -218,7 +225,6 @@ theorem peakCount_4_8_12_15 : peakCount {4, 8, 12, 15} 18 = 7682964258816
 
 theorem peakCount_4_8_11_15 : peakCount {4, 8, 11, 15} 18 = 7650451128320
 
-theorem `peakCount_4_7_11_15` shows that a set has this value. -/
 theorem peakCount_le_of_card_eq_four (S : Finset ℕ) (hS : S.card = 4) :
     peakCount S 18 ≤ 7682964258816
 
@@ -249,6 +255,8 @@ Notes on the statements.
 - The proof of the maximum (`lean/PeakSets/Maximum.lean`) uses a binary tree of the states of the recurrence. A branch of the tree is a sequence of answers to the question "is L in S?" for L = 1, ..., 17.
 - All theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`. See `lean/AXIOMS.txt`.
 
+A note on `EquidistributionConjectureB`: it contains pairs (n, s) for which no set with s elements is admissible, for example n = 3 and s = 2. For these pairs each count is 0, each set maximizes, and the statement is false for a trivial reason. The result of the first part of this repository is `equidistributionB_18_4_false`. For n = 18 and s = 4 the maximum is positive.
+
 ## How to build
 
 Lean `v4.36.0` and Mathlib `v4.36.0`.
@@ -273,8 +281,7 @@ For n ≤ 8 the program also compares the two methods with a count of all permut
 - Lean does not prove that {4, 7, 11, 15} and {4, 8, 12, 15} are the only maximizing sets. Lean proves that they maximize.
 - Only one infinite family of counterexamples is proved (the branch `family`). The table shows a larger pattern. The larger pattern is not proved.
 - The Lean definitions are a translation of the text of the paper. A person must read them to accept the translation.
-- The comparator tool did not run on this machine. `lean/comparator.json` is not tested.
-- The comparator tool did not run on our computer. It runs in the workflow `.github/workflows/palomar-preflight.yml` on GitHub.
+- The comparator tool did not run on our computer. It ran in the workflow `.github/workflows/palomar-preflight.yml` on GitHub and in the check of the Palomar registry.
 - `lean/formalization.yaml` was not tested against its schema.
 - The authors of the paper and the author of reference [8] did not confirm the counterexample. Nobody contacted them.
 - No person checked the Lean proofs line by line. AI agents wrote them. See `lean/formalization.yaml`.
@@ -291,7 +298,10 @@ We read the arXiv version of the paper of Kasraoui (arXiv:1210.5869). Its abstra
 Its Theorem 1.1 gives the compositions that are maximal among all compositions of the same size.
 This is the last sentence of Conjecture 19, where s varies.
 The paper does not state parts (a) and (b). It does not contain the word "Turán". It contains no theorem for a fixed number of peaks.
-Thus the counterexample does not contradict a theorem of that paper. We did not read the journal version of that paper.
+Thus the counterexample does not contradict a theorem of that paper.
+Kasraoui defines a maximal composition as a composition with the largest number of permutations among all compositions of the same size. The number of parts is not fixed.
+The counterexample agrees with Theorem 1.1 and Theorem 1.2 of that paper. For n = 18 the maximum over all sets S is 18!/405 = 15808330137600. The sets with this value have 5 elements. Their compositions are (3, 3, 3, 3, 3, 4) and (4, 3, 3, 3, 3, 3). The maximum over the sets with 4 elements is 7682964258816.
+arXiv:1210.5869 has one version (v1, 22 October 2012). We found no journal version of that paper. We searched the arXiv listing, Crossref and OpenAlex on 2026-11-29.
 
 One later paper describes the result of Kasraoui as a result for a fixed number of peaks. Davis, Nelson, Petersen and Tenner, "The pinnacle set of a permutation" (arXiv:1704.05494), say:
 
